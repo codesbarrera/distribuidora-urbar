@@ -24,23 +24,7 @@
   })(window,document,'script','dataLayer','GTM-KDV987NN');</script>
   <!-- End Google Tag Manager -->
 
-  <!-- ==================== META PIXEL ==================== -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'TU_PIXEL_ID_AQUI'); // <--- Pon tu ID de Meta aquí si lo usas
-    fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=TU_PIXEL_ID_AQUI&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+
 
   <!-- ==================== OPEN GRAPH (WhatsApp / Facebook) ==================== -->
   <meta property="og:type" content="website" />
@@ -108,6 +92,7 @@
       <div class="qa-item" onclick="filterByEquipo('america')"><div class="qa-icon">🔴</div><span>América</span></div>
       <div class="qa-item" onclick="filterByEquipo('nacional')"><div class="qa-icon">🟢</div><span>Nacional</span></div>
       <div class="qa-item" onclick="filterByEquipo('millonarios')"><div class="qa-icon">🔵</div><span>Millonarios</span></div>
+      <div class="qa-item" onclick="filterByEquipo('santafe')"><div class="qa-icon">🔴</div><span>Santa Fe</span></div>
       <div class="qa-item" onclick="document.querySelector('[data-filter=\'camiseta\']').click()"><div class="qa-icon">👕</div><span>Camisetas</span></div>
       <div class="qa-item" onclick="document.querySelector('[data-filter=\'buso\']').click()"><div class="qa-icon">🧥</div><span>Buzos</span></div>
       <div class="qa-item" onclick="document.querySelector('[data-filter=\'ofertas\']').click()"><div class="qa-icon">🔥</div><span>Ofertas</span></div>
@@ -133,6 +118,10 @@
         <div class="category-card" onclick="filterByEquipo('millonarios')">
           <img src="https://i.postimg.cc/RF6ynLcC/Whats-App-Image-2026-11-04-at-10-44-55.jpg" alt="Camisetas de Millonarios" />
           <h3>Millonarios</h3>
+        </div>
+        <div class="category-card" onclick="filterByEquipo('santafe')">
+          <img src="https://i.postimg.cc/fLB3TfK4/Whats-App-Image-2026-11-28-at-09-53-36.jpg" alt="Camisetas de Independiente Santa Fe" />
+          <h3>Santa Fe</h3>
         </div>
       </div>
     </section>
@@ -223,6 +212,22 @@
     <h3 style="color: #fff; font-size: 1.1rem; margin-top: 20px; margin-bottom: 10px; font-weight: 700;">Envíos a Toda Colombia</h3>
     <p style="margin-bottom: 15px;">Ofrecemos <strong style="color: #fff;">tallas desde la S hasta la XXL</strong> para que encuentres tu ajuste perfecto. Realizamos <strong style="color: #fff;">envíos a toda Colombia</strong>, con despachos rápidos desde Bogotá para que la pasión por tu equipo te encuentre donde estés. Explora nuestro catálogo y encuentra esa camiseta que te transporta a la infancia.</p>
   </section>
+
+
+  <!-- ==================== CONTENIDO PARA BUSCADORES (sin JavaScript) ==================== -->
+  <noscript>
+    <section>
+      <h2>Camisetas, buzos y sudaderas de equipos colombianos</h2>
+      <ul>
+        <li>Camisetas de América de Cali</li>
+        <li>Camisetas de Atlético Nacional</li>
+        <li>Camisetas de Millonarios</li>
+        <li>Buzos y sudaderas de fútbol</li>
+        <li>Camisetas retro y actuales con calidad AAA</li>
+      </ul>
+      <p>Para ver el catálogo completo, activa JavaScript en tu navegador. Envíos a toda Colombia.</p>
+    </section>
+  </noscript>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">

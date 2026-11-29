@@ -47,6 +47,12 @@
   <link rel="preconnect" href="https://i.postimg.cc" />
   
   <link rel="stylesheet" href="styles.css" />
+  <!-- Barra de equipos deslizable (se puede mover a los lados) -->
+  <style>
+    .quick-access-container { display: flex !important; flex-wrap: nowrap !important; grid-template-columns: none !important; justify-content: flex-start !important; overflow-x: auto; gap: 12px; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+    .quick-access-container::-webkit-scrollbar { display: none; }
+    .quick-access-container > .qa-item { flex-shrink: 0; scroll-snap-align: start; }
+  </style>
 </head>
 <body>
   <!-- ==================== GOOGLE TAG MANAGER (NOSCRIPT) ==================== -->

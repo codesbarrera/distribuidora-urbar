@@ -339,5 +339,71 @@
   </aside>
 
   <script src="app.js"></script>
+  <!-- Equipos automáticos: la barra y las tarjetas se arman desde el Sheet -->
+  <script>
+  (function () {
+    const ETIQUETAS = { america: 'América', nacional: 'Nacional', millonarios: 'Millonarios', santafe: 'Santa Fe', espana: 'España', colombia: 'Selección Colombia', argentina: 'Argentina', brasil: 'Brasil', alemania: 'Alemania', francia: 'Francia', portugal: 'Portugal', inglaterra: 'Inglaterra', italia: 'Italia', mexico: 'México', uruguay: 'Uruguay' };
+    const COLORES = { america: '#d62828', nacional: '#1a9e3a', millonarios: '#1f5fbf', santafe: '#c1272d', espana: '#c60b1e' };
+    const ORDEN = ['america', 'nacional', 'millonarios', 'santafe', 'espana'];
+
+    const clave = (v) => String(v || '').trim().toLowerCase();
+    const etiqueta = (k) => ETIQUETAS[k] || k.charAt(0).toUpperCase() + k.slice(1);
+    const icono = (hex) => '<svg viewBox="0 0 48 48" aria-hidden="true" style="width:70%;height:70%"><path fill="' + (hex || '#6c757d') + '" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" d="M17 6 L8 11 L3 20 L9 23 L12 19 L12 42 L36 42 L36 19 L39 23 L45 20 L40 11 L31 6 C29 10 19 10 17 6 Z"/></svg>';
+
+    function equiposDelCatalogo() {
+      const mapa = new Map();
+      state.products.forEach((p) => {
+        const k = clave(p.equipo);
+        if (!k) return;
+        if (!mapa.has(k)) mapa.set(k, { clave: k, raw: String(p.equipo), imagen: p.imagen, total: 0 });
+        mapa.get(k).total++;
+      });
+      return Array.from(mapa.values()).sort((a, b) => {
+        const ia = ORDEN.indexOf(a.clave), ib = ORDEN.indexOf(b.clave);
+        if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        return a.clave.localeCompare(b.clave, 'es');
+      });
+    }
+
+    function pintarBarra(equipos) {
+      const cont = document.querySelector('.quick-access-container');
+      if (!cont) return;
+      cont.querySelectorAll('.qa-item[onclick*="filterByEquipo"]').forEach((el) => el.remove());
+      const primeroNoEquipo = Array.from(cont.querySelectorAll('.qa-item')).find((el) => !(el.getAttribute('onclick') || '').includes('filterByEquipo')) || null;
+      equipos.forEach((e) => {
+        const item = document.createElement('div');
+        item.className = 'qa-item';
+        item.innerHTML = '<div class="qa-icon">' + icono(COLORES[e.clave]) + '</div><span>' + etiqueta(e.clave) + '</span>';
+        item.addEventListener('click', () => filterByEquipo(e.raw));
+        cont.insertBefore(item, primeroNoEquipo);
+      });
+    }
+
+    function pintarTarjetas(equipos) {
+      const grid = document.querySelector('.categories-grid');
+      if (!grid) return;
+      grid.querySelectorAll('.category-card[onclick*="filterByEquipo"]').forEach((el) => el.remove());
+      equipos.forEach((e) => {
+        const card = document.createElement('div');
+        card.className = 'category-card';
+        card.innerHTML = '<img src="' + e.imagen + '" alt="Camisetas de ' + etiqueta(e.clave) + '" /><h3>' + etiqueta(e.clave) + '</h3>';
+        card.addEventListener('click', () => filterByEquipo(e.raw));
+        grid.appendChild(card);
+      });
+    }
+
+    let intentos = 0;
+    const espera = setInterval(() => {
+      intentos++;
+      if (typeof state !== 'undefined' && state.products && state.products.length > 0) {
+        clearInterval(espera);
+        const equipos = equiposDelCatalogo();
+        pintarBarra(equipos);
+        pintarTarjetas(equipos);
+      }
+      if (intentos > 100) clearInterval(espera);
+    }, 200);
+  })();
+  </script>
 </body>
 </html>
